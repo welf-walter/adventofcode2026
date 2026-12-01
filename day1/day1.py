@@ -21,7 +21,7 @@ class Counter:
     def getThreeMostCommonIds(idList: list[int]) -> (int, int, int):
         countedIds = Counter.countIds(idList)
         sortedIds = sorted(countedIds.items(), key=lambda e: -e[1])
-        return (sortedIds[0][1], sortedIds[1][1], sortedIds[2][1])
+        return (sortedIds[0][0], sortedIds[1][0], sortedIds[2][0])
 
 if __name__ == '__main__':
     with open('input1.txt', 'r') as input_file:

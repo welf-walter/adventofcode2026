@@ -39,7 +39,7 @@ class TestCounter(unittest.TestCase):
         self.assertEqual(map,{1:1,2:2,3:3})
 
     def test_getThreeMostCommonIds(self):
-        (a,b,c) = Counter.getThreeMostCommonIds([1,2,2,3,3,3,4,4,4,4,5])
+        (a,b,c) = Counter.getThreeMostCommonIds([1,2,2,3,3,3,4,4,4,4,4,4,5])
         self.assertEqual((a,b,c), (4,3,2))
 
 
