@@ -27,10 +27,13 @@ input = '''57
 
 class TestCounter(unittest.TestCase):
     def test_parse(self):
-        parsed = counter.parse("""1
+        parsed1 = counter.parse("""1
 2
 3""")
-        self.assertEqual(parsed, [1, 2, 3])
+        self.assertEqual(parsed1, [1, 2, 3])
+
+        parsed2 = counter.parse(input)
+        self.assertEqual(len(parsed2), 27-6)
 
 if __name__ == '__main__':
     unittest.main()
