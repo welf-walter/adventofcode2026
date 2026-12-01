@@ -42,6 +42,16 @@ class TestCounter(unittest.TestCase):
         (a,b,c) = Counter.getThreeMostCommonIds([1,2,2,3,3,3,4,4,4,4,4,4,5])
         self.assertEqual((a,b,c), (4,3,2))
 
+        (a,b,c) = Counter.getThreeMostCommonIds(Counter.parse(input))
+        self.assertEqual(sorted((a,b,c)), sorted((76, 57, 43)))
+
+    def test_getThreeLeastCommonIds(self):
+        (a,b,c) = Counter.getThreeLeastCommonIds([1,2,2,3,3,3,4,4,4,4,4,4,5])
+        self.assertEqual((a,b,c), (1,5,2))
+
+        (a,b,c) = Counter.getThreeLeastCommonIds(Counter.parse(input))
+        self.assertEqual(sorted((a,b,c)), sorted((45, 78, 55)))
+
 
 if __name__ == '__main__':
     unittest.main()

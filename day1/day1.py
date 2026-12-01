@@ -18,9 +18,14 @@ class Counter:
                 d[id] = 1
         return d
 
-    def getThreeMostCommonIds(idList: list[int]) -> (int, int, int):
+    def getThreeMostCommonIds(idList: list[int]) -> tuple[int, int, int]:
         countedIds = Counter.countIds(idList)
         sortedIds = sorted(countedIds.items(), key=lambda e: -e[1])
+        return (sortedIds[0][0], sortedIds[1][0], sortedIds[2][0])
+
+    def getThreeLeastCommonIds(idList: list[int]) -> tuple[int, int, int]:
+        countedIds = Counter.countIds(idList)
+        sortedIds = sorted(countedIds.items(), key=lambda e: e[1])
         return (sortedIds[0][0], sortedIds[1][0], sortedIds[2][0])
 
 if __name__ == '__main__':
