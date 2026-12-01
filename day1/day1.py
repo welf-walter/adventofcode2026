@@ -2,7 +2,7 @@ import unittest
 
 class Counter:
 
-    def parse(self, inputString: str) -> list[int]:
+    def parse(inputString: str) -> list[int]:
         """Expect a list of numbers. Returns a list of ints."""
         lines = inputString.split()
         #return list(map(lambda x: int(x), lines))
@@ -17,3 +17,8 @@ class Counter:
             else:
                 d[id] = 1
         return d
+
+    def getThreeMostCommonIds(idList: list[int]) -> (int, int, int):
+        countedIds = Counter.countIds(idList)
+        sortedIds = sorted(countedIds.items(), key=lambda e: -e[1])
+        return (sortedIds[0][1], sortedIds[1][1], sortedIds[2][1])

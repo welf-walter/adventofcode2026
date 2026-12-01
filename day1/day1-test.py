@@ -23,22 +23,25 @@ input = '''57
 43
 76'''
 
-counter = Counter()
-
 class TestCounter(unittest.TestCase):
 
     def test_parse(self):
-        parsed1 = counter.parse("""1
+        parsed1 = Counter.parse("""1
 2
 3""")
         self.assertEqual(parsed1, [1, 2, 3])
 
-        parsed2 = counter.parse(input)
+        parsed2 = Counter.parse(input)
         self.assertEqual(len(parsed2), 27-6)
 
     def test_count_ids(self):
         map = Counter.countIds([1,2,2,3,3,3])
         self.assertEqual(map,{1:1,2:2,3:3})
+
+    def test_getThreeMostCommonIds(self):
+        (a,b,c) = Counter.getThreeMostCommonIds([1,2,2,3,3,3,4,4,4,4,5])
+        self.assertEqual((a,b,c), (4,3,2))
+
 
 if __name__ == '__main__':
     unittest.main()
