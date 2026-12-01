@@ -33,3 +33,5 @@ if __name__ == '__main__':
         input = input_file.read()
     (a,b,c) = Counter.getThreeMostCommonIds(Counter.parse(input))
     print(a*b*c)
+    (a,b,c) = Counter.getThreeLeastCommonIds(Counter.parse(input))
+    print(a*b*c)
