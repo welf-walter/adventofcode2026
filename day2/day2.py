@@ -35,3 +35,10 @@ def run_program(program:str) -> int:
         color = Color.from_char(c)
         position = goto(position, color)
     return position
+
+if __name__ == '__main__':
+    with open('input1.txt', 'r') as input_file:
+        input = input_file.read()
+
+    position = run_program(input)
+    print(position)
