@@ -20,6 +20,28 @@ class Color(IntEnum):
         }
         return str2color[s]
 
+    def to_char(s) -> str:
+        str2color = {
+            Color.RED:"r",
+            Color.ORANGE:"o",
+            Color.YELLOW:"y",
+            Color.GREEN:"g",
+            Color.BLUE:"b",
+            Color.VIOLET:"v"
+        }
+        return str2color[s]
+
+    def color_preferences(current):
+        """ list of colors: most far away first """
+        match current:
+            case Color.RED: return [Color.RED, Color.VIOLET, Color.BLUE, Color.GREEN, Color.YELLOW, Color.ORANGE]
+            case Color.VIOLET: return [Color.VIOLET, Color.BLUE, Color.GREEN, Color.YELLOW, Color.ORANGE, Color.RED]
+            case Color.BLUE: return [Color.BLUE, Color.GREEN, Color.YELLOW, Color.ORANGE, Color.RED, Color.VIOLET]
+            case Color.GREEN: return [Color.GREEN, Color.YELLOW, Color.ORANGE, Color.RED, Color.VIOLET, Color.BLUE]
+            case Color.YELLOW: return [Color.YELLOW, Color.ORANGE, Color.RED, Color.VIOLET, Color.BLUE, Color.GREEN]
+            case Color.ORANGE: return [Color.ORANGE, Color.RED, Color.VIOLET, Color.BLUE, Color.GREEN, Color.YELLOW]
+        raise current + " is a strange color"
+
 def color_at_position(position:int) -> Color:
     return Color(position % Color.COUNT)
 
@@ -34,6 +56,20 @@ def run_program(program:str) -> int:
     for c in program:
         color = Color.from_char(c)
         position = goto(position, color)
+    return position
+
+def reorder_program(program:str) -> int:
+    position = 0
+    while program != "":
+        current = color_at_position(position)
+        pref = current.color_preferences()
+        for nextcolor in pref:
+            c = nextcolor.to_char()
+            if c in program:
+                #print(c)
+                program = program.replace(c, "", 1)
+                position = goto(position, nextcolor)
+                break
     return position
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 import unittest
-from day2 import Color, color_at_position, goto, run_program
+from day2 import Color, color_at_position, goto, run_program, reorder_program
 
 class TestColor(unittest.TestCase):
 
@@ -24,6 +24,12 @@ class TestColor(unittest.TestCase):
         self.assertEqual(run_program("roygbv"), 11)
         self.assertEqual(run_program("vbgyor"), 30)
         self.assertEqual(run_program("vvvvvv"), 35)
+
+    def test_reorder_program(self):
+        self.assertEqual(reorder_program("rybryb"), 32)
+        self.assertEqual(reorder_program("vrvbvg"), 33)
+        self.assertEqual(reorder_program("groovyyoyo"), 55)
+        self.assertEqual(reorder_program("roygbvroygbvroygbv"), 103)
 
 if __name__ == '__main__':
     unittest.main()
