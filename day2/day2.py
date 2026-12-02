@@ -21,3 +21,9 @@ class Color(IntEnum):
 
 def color_at_position(position:int) -> Color:
     return Color(position % Color.COUNT)
+
+def goto(position:int, color:Color) -> int:
+    position += 1
+    while color_at_position(position) != color:
+        position += 1
+    return position
