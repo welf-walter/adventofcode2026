@@ -15,6 +15,7 @@ class Color(IntEnum):
             "o":Color.ORANGE,
             "y":Color.YELLOW,
             "g":Color.GREEN,
+            "b":Color.BLUE,
             "v":Color.VIOLET
         }
         return str2color[s]
@@ -26,4 +27,11 @@ def goto(position:int, color:Color) -> int:
     position += 1
     while color_at_position(position) != color:
         position += 1
+    return position
+
+def run_program(program:str) -> int:
+    position = 0
+    for c in program:
+        color = Color.from_char(c)
+        position = goto(position, color)
     return position

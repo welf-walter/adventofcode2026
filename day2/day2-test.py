@@ -1,5 +1,5 @@
 import unittest
-from day2 import Color, color_at_position, goto
+from day2 import Color, color_at_position, goto, run_program
 
 class TestColor(unittest.TestCase):
 
@@ -19,6 +19,11 @@ class TestColor(unittest.TestCase):
         self.assertEqual(pos, 1+3+6+1)
         pos = goto(pos, Color.BLUE)
         self.assertEqual(pos, 1+3+6+1+5)
+
+    def test_run_program(self):
+        self.assertEqual(run_program("roygbv"), 11)
+        self.assertEqual(run_program("vbgyor"), 30)
+        self.assertEqual(run_program("vvvvvv"), 35)
 
 if __name__ == '__main__':
     unittest.main()
