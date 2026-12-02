@@ -78,3 +78,5 @@ if __name__ == '__main__':
 
     position = run_program(input)
     print(position)
+    position = reorder_program(input)
+    print(position)
