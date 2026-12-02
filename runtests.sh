@@ -1,5 +1,5 @@
 #!/bin/bash
-days=`seq 1 1`
+days=`seq 1 2`
 
 pushd `dirname $0`
 
