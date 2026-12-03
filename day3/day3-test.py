@@ -19,7 +19,7 @@ class TestTree(unittest.TestCase):
 .....
 #...#""")
         self.assertEqual(has_forest_square(forest, (0,0),(4,4)), True )
-        self.assertEqual(has_forest_square(forest, (0,0),(3,4)), False )
+        self.assertEqual(has_forest_square(forest, (0,0),(3,3)), False )
 
     def test_count_squares(self):
         forest1 = parse_forest("""#...#
