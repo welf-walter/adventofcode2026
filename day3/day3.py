@@ -25,6 +25,26 @@ def has_forest_square(forest: Forest, x1y1: Tree, x2y2: Tree) -> bool:
         (x1,y2) in forest and \
         (x2,y2) in forest
 
+def has_forest_rotated_square(forest: Forest, tree1: Tree, tree2: Tree) -> bool:
+    """Is there a square from (x1,y1) to (x2,y2)?"""
+    (x1, y1) = tree1
+    (x2, y2) = tree2
+    dx = x2 - x1
+    dy = y2 - y1
+    (x,y)= tree1
+    if not (x,y) in forest: return False
+    (x,y) = (x+dx,y+dy)
+    assert (x,y) == tree2
+    if not (x,y) in forest: return False
+    (x,y) = (x-dy,y+dx)
+    if not (x,y) in forest: return False
+    (x,y) = (x-dx,y-dy)
+    if not (x,y) in forest: return False
+    (x,y) = (x+dy,y-dx)
+    assert (x,y) == tree1
+    return True
+
+
 def count_squares(forest: Forest) -> int:
     num_of_squares = 0
     for tree1 in forest:

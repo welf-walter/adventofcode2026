@@ -1,5 +1,6 @@
 import unittest
-from day3 import Tree, parse_forest, has_forest_square, count_squares
+from day3 import parse_forest, has_forest_square, count_squares
+from day3 import has_forest_rotated_square
 
 class TestTree(unittest.TestCase):
 
@@ -92,5 +93,15 @@ class TestTree(unittest.TestCase):
 #####
 #####""")
         self.assertEqual(count_squares(forest10), 30)
+
+    def test_has_forest_rotated_square(self):
+        forest = parse_forest(""".#...
+....#
+.....
+#....
+...#.""")
+        self.assertEqual(has_forest_rotated_square(forest,(1,0),(4,0)),False)
+        self.assertEqual(has_forest_rotated_square(forest,(1,0),(4,1)),True)
+
 if __name__ == '__main__':
     unittest.main()
