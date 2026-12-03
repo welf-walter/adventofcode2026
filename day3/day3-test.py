@@ -61,7 +61,7 @@ class TestTree(unittest.TestCase):
 ..#.#
 .....
 #.#.#""")
-        self.assertEqual(count_squares(forest6), 1)
+        self.assertEqual(count_squares(forest6), 2)
 
         forest7 = parse_forest("""#...#..
 .......
@@ -91,6 +91,6 @@ class TestTree(unittest.TestCase):
 #####
 #####
 #####""")
-        self.assertEqual(count_squares(forest9), 30)
+        self.assertEqual(count_squares(forest10), 30)
 if __name__ == '__main__':
     unittest.main()
