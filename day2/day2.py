@@ -73,7 +73,7 @@ def reorder_program(program:str) -> int:
     return position
 
 if __name__ == '__main__':
-    with open('input1.txt', 'r') as input_file:
+    with open('input2.txt', 'r') as input_file:
         input = input_file.read()
 
     position = run_program(input)
