@@ -41,3 +41,10 @@ def count_squares(forest: Forest) -> int:
                 num_of_squares += 1
                 #print(tree1, tree2)
     return num_of_squares
+
+if __name__ == '__main__':
+    with open('input3.txt', 'r') as input_file:
+        input = input_file.read()
+
+    forest = parse_forest(input)
+    print(count_squares(forest))
