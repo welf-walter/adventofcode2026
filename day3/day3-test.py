@@ -1,5 +1,5 @@
 import unittest
-from day3 import Tree, parse_forest, has_forest_square
+from day3 import Tree, parse_forest, has_forest_square, count_squares
 
 class TestTree(unittest.TestCase):
 
@@ -21,6 +21,76 @@ class TestTree(unittest.TestCase):
         self.assertEqual(has_forest_square(forest, (0,0),(4,4)), True )
         self.assertEqual(has_forest_square(forest, (0,0),(3,4)), False )
 
+    def test_count_squares(self):
+        forest1 = parse_forest("""#...#
+.....
+.....
+.....
+#...#""")
+        self.assertEqual(count_squares(forest1), 1)
 
+        forest2 = parse_forest(""".#..#
+.....
+.....
+.#..#
+.....""")
+        self.assertEqual(count_squares(forest2), 1)
+
+        forest3 = parse_forest(""".....
+.....
+.##..
+.##..
+.....""")
+        self.assertEqual(count_squares(forest3), 1)
+
+        forest4 = parse_forest("""#.###
+.##.#
+##.##
+.#.#.
+.##.#""")
+        self.assertEqual(count_squares(forest4), 1)
+
+        forest5 = parse_forest("""#..#
+.##.
+.##.
+#..#""")
+        self.assertEqual(count_squares(forest5), 2)
+
+        forest6 = parse_forest("""#...#
+.....
+..#.#
+.....
+#.#.#""")
+        self.assertEqual(count_squares(forest6), 1)
+
+        forest7 = parse_forest("""#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#""")
+        self.assertEqual(count_squares(forest7), 2)
+
+        forest8 = parse_forest(""".##..
+.##.#
+.....
+#.##.
+..##.""")
+        self.assertEqual(count_squares(forest8), 2)
+
+        forest9 = parse_forest("""#.#.#
+.....
+#.#.#
+.....
+#.#.#""")
+        self.assertEqual(count_squares(forest9), 5)
+
+        forest10 = parse_forest("""#####
+#####
+#####
+#####
+#####""")
+        self.assertEqual(count_squares(forest9), 30)
 if __name__ == '__main__':
     unittest.main()
