@@ -82,3 +82,4 @@ if __name__ == '__main__':
 
     forest = parse_forest(input)
     print(count_squares(forest))
+    print(count_rotated_squares(forest))
