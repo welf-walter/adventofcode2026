@@ -62,6 +62,20 @@ def count_squares(forest: Forest) -> int:
                 #print(tree1, tree2)
     return num_of_squares
 
+def count_rotated_squares(forest: Forest) -> int:
+    num_of_squares = 0
+    for tree1 in forest:
+        (x1,y1) = tree1
+        for tree2 in forest:
+            (x2,y2) = tree2
+            if x1 >= x2 or y1 > y2:
+                # only consider if tree2 is lower-or-equal and right of tree1
+                continue
+            if has_forest_rotated_square(forest, tree1, tree2) == True:
+                num_of_squares += 1
+                #print(tree1, tree2)
+    return num_of_squares
+
 if __name__ == '__main__':
     with open('input3.txt', 'r') as input_file:
         input = input_file.read()
