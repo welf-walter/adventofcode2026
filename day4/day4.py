@@ -17,6 +17,25 @@ def barcode_matches(barcode:Barcode, pattern:BarcodePattern):
 
     return True
 
+def find_minimal_instruction_int(instr:Instruction, pattern:BarcodePattern) -> Instruction:
+    """continue to build up instruction until pattern can be generated"""
+    # are we already complete?
+    if instr != "" and barcode_matches(generate_barcode(instr, len(pattern)), pattern):
+        return instr
+    # can we add an instruction?
+    if len(instr) >= len(pattern):
+        return None
+
+    i = len(instr)
+
+    if pattern[i] != "?":
+        return find_minimal_instruction_int(instr + pattern[i], pattern)
+
+    raise Exception("'?' not yet implemented")
+
+def find_minimal_instruction(pattern:BarcodePattern):
+    return find_minimal_instruction_int("", pattern)
+
 
 #def instruction_prints_barcodepattern(instruction:Instruction, bp:BarcodePattern):
 #    l = len(barcode)

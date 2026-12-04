@@ -1,5 +1,5 @@
 import unittest
-from day4 import generate_barcode, barcode_matches
+from day4 import generate_barcode, barcode_matches, find_minimal_instruction
 
 class TestBarcode(unittest.TestCase):
 
@@ -12,6 +12,11 @@ class TestBarcode(unittest.TestCase):
         self.assertFalse(barcode_matches("vrv", "orv"))
         self.assertTrue(barcode_matches("ovyvoovy", "o??v???y"))
         self.assertFalse(barcode_matches("ovyvoovo", "o??v???y"))
+
+    def test_find_minimal_instruction(self):
+        self.assertEqual(find_minimal_instruction("orv"), "orv")
+        self.assertEqual(find_minimal_instruction("vrv"), "vr")
+        self.assertEqual(find_minimal_instruction("rrr"), "r")
 
 
 if __name__ == '__main__':
