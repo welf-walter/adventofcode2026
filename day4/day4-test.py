@@ -8,10 +8,11 @@ class TestBarcode(unittest.TestCase):
         self.assertEqual(barcode, "rgbrgbrgbr")
 
     def test_barcode_matches(self):
-        self.assertTrue(barcode_matches("vrv", "?rv"))
-        self.assertFalse(barcode_matches("vrv", "orv"))
-        self.assertTrue(barcode_matches("ovyvoovy", "o??v???y"))
-        self.assertFalse(barcode_matches("ovyvoovo", "o??v???y"))
+        self.assertEqual(barcode_matches("vrv", "?rv"),(True,3))
+        self.assertEqual(barcode_matches("vrv", "orv"),(False,0))
+        self.assertEqual(barcode_matches("oro", "orv"),(False,2))
+        self.assertEqual(barcode_matches("ovyvoovy", "o??v???y"),(True,8))
+        self.assertEqual(barcode_matches("ovyvoovo", "o??v???y"),(False,7))
 
     def test_find_minimal_instruction(self):
         self.assertEqual(find_minimal_instruction("orv"), "orv")

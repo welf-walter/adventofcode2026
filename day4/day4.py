@@ -11,50 +11,48 @@ def generate_barcode(instruction:Instruction, length:int) -> Barcode:
         barcode = barcode + instruction[i%il]
     return barcode
 
-def barcode_matches(barcode:Barcode, pattern:BarcodePattern):
+def barcode_matches(barcode:Barcode, pattern:BarcodePattern) -> tuple[bool,int]:
     assert len(barcode) == len(pattern)
     for i in range(len(barcode)):
         if pattern[i] != '?' and pattern[i] != barcode[i]:
-            return False
+            return (False, i)
 
-    return True
+    return (True, len(pattern))
 
-def find_minimal_instruction_int(instr:Instruction, pattern:BarcodePattern) -> Instruction:
+def find_minimal_instruction(pattern:BarcodePattern) -> Instruction:
     """continue to build up instruction until pattern can be generated"""
-    # are we already complete?
-    if instr != "" and barcode_matches(generate_barcode(instr, len(pattern)), pattern):
-        return instr
-    # can we add an instruction?
-    if len(instr) >= len(pattern):
-        return None
 
-    i = len(instr)
-
-    if pattern[i] != "?":
-        return find_minimal_instruction_int(instr + pattern[i], pattern)
-
-    possible_instrs = list()
-    for i_try in colors:
-        instr_new = find_minimal_instruction_int(instr + i_try, pattern)
-        if instr_new != None:
-            possible_instrs.append(instr_new)
-
-    if len(possible_instrs) > 0:
-        sorted_instrs = sorted(possible_instrs, key=len)
-        return sorted_instrs[0]
-    else:
-        return None # did not find any way to generate it
-
-def find_minimal_instruction(pattern:BarcodePattern):
-    return find_minimal_instruction_int("", pattern)
+    possible_instrs = [("",0)] # (instr, matchlen)
+    while True:
+        #sorted_instrs = sorted(possible_instrs, key=lambda s,i: len(s))
+        # is already sorted :)
+        (shortest_instr, matchlen) = possible_instrs[0]
+        del possible_instrs[0]
+        print(f"{ shortest_instr } for { pattern }")
+        for i_try in colors:
+            instr_new = shortest_instr + i_try
+            (matches, matchlen_new) = barcode_matches(generate_barcode(instr_new, len(pattern)), pattern)
+            print(f"{ instr_new }: { matchlen_new} vs { matchlen }")
+            if matches:
+                return instr_new
+            if matchlen_new > matchlen or True:
+                # not yet finished, but I could match more
+                possible_instrs.append((instr_new, matchlen_new))
 
 if __name__ == '__main__':
     with open('input4.txt', 'r') as input_file:
         input = input_file.read()
 
-    pattern_list = input.split("\n")
-    costs = 0
-    for pattern in pattern_list:
-        instr = find_minimal_instruction(pattern)
-        costs += len(instr)
-    print(costs)
+    # part 1
+    #pattern_list = input.split("\n")
+    #costs = 0
+    #for pattern in pattern_list:
+    #    instr = find_minimal_instruction(pattern)
+    #    costs += len(instr)
+    #print(costs)
+
+    # part 2
+    pattern = input.replace("\n","")
+    # does not work, takes too long...
+    costs2 = len(find_minimal_instruction(pattern))
+    print(costs2)
