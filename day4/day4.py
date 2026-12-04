@@ -9,6 +9,14 @@ def generate_barcode(instruction:Instruction, length:int) -> Barcode:
         barcode = barcode + instruction[i%il]
     return barcode
 
+def barcode_matches(barcode:Barcode, pattern:BarcodePattern):
+    assert len(barcode) == len(pattern)
+    for i in range(len(barcode)):
+        if pattern[i] != '?' and pattern[i] != barcode[i]:
+            return False
+
+    return True
+
 
 #def instruction_prints_barcodepattern(instruction:Instruction, bp:BarcodePattern):
 #    l = len(barcode)
