@@ -2,6 +2,8 @@ BarcodePattern = str # containing "roygbv?"
 Barcode = str # containing "roygbv"
 Instruction = str # containing "roygbv"
 
+colors = "roygbv"
+
 def generate_barcode(instruction:Instruction, length:int) -> Barcode:
     il = len(instruction)
     barcode = Barcode()
@@ -31,7 +33,17 @@ def find_minimal_instruction_int(instr:Instruction, pattern:BarcodePattern) -> I
     if pattern[i] != "?":
         return find_minimal_instruction_int(instr + pattern[i], pattern)
 
-    raise Exception("'?' not yet implemented")
+    possible_instrs = list()
+    for i_try in colors:
+        instr_new = find_minimal_instruction_int(instr + i_try, pattern)
+        if instr_new != None:
+            possible_instrs.append(instr_new)
+
+    if len(possible_instrs) > 0:
+        sorted_instrs = sorted(possible_instrs, key=len)
+        return sorted_instrs[0]
+    else:
+        return None # did not find any way to generate it
 
 def find_minimal_instruction(pattern:BarcodePattern):
     return find_minimal_instruction_int("", pattern)

@@ -17,6 +17,7 @@ class TestBarcode(unittest.TestCase):
         self.assertEqual(find_minimal_instruction("orv"), "orv")
         self.assertEqual(find_minimal_instruction("vrv"), "vr")
         self.assertEqual(find_minimal_instruction("rrr"), "r")
+        self.assertEqual(find_minimal_instruction("?rv"), "vr")
 
 
 if __name__ == '__main__':
