@@ -28,14 +28,16 @@ def find_minimal_instruction(pattern:BarcodePattern) -> Instruction:
         # is already sorted :)
         (shortest_instr, matchlen) = possible_instrs[0]
         del possible_instrs[0]
-        print(f"{ shortest_instr } for { pattern }")
+        #print(f"{ shortest_instr } for { pattern }")
+        print(f"{ shortest_instr } matches { matchlen }")
         for i_try in colors:
             instr_new = shortest_instr + i_try
             (matches, matchlen_new) = barcode_matches(generate_barcode(instr_new, len(pattern)), pattern)
-            print(f"{ instr_new }: { matchlen_new} vs { matchlen }")
+            #print(f"{ instr_new }: { matchlen_new} vs { matchlen }")
             if matches:
                 return instr_new
-            if matchlen_new > matchlen or True:
+            #if matchlen_new > matchlen:
+            if matchlen_new >= len(instr_new):
                 # not yet finished, but I could match more
                 possible_instrs.append((instr_new, matchlen_new))
 
