@@ -48,8 +48,13 @@ def find_minimal_instruction_int(instr:Instruction, pattern:BarcodePattern) -> I
 def find_minimal_instruction(pattern:BarcodePattern):
     return find_minimal_instruction_int("", pattern)
 
+if __name__ == '__main__':
+    with open('input4.txt', 'r') as input_file:
+        input = input_file.read()
 
-#def instruction_prints_barcodepattern(instruction:Instruction, bp:BarcodePattern):
-#    l = len(barcode)
-#    genera
-#    wh
+    pattern_list = input.split("\n")
+    costs = 0
+    for pattern in pattern_list:
+        instr = find_minimal_instruction(pattern)
+        costs += len(instr)
+    print(costs)
