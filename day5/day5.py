@@ -85,3 +85,10 @@ def push_any_three_buttons(buttons:list[Button]) -> list[Display]:
             for b3 in buttons:
                 displays.add(b3.push(b2.push(b1.push(0))))
     return list(sorted(displays))
+
+if __name__ == '__main__':
+    with open('input5.txt', 'r') as input_file:
+        input = input_file.read()
+
+    buttons = list(map(parse_button, input.split()))
+    print(sum(push_any_three_buttons(buttons)))
