@@ -112,3 +112,4 @@ if __name__ == '__main__':
 
     buttons = list(map(parse_button, input.split()))
     print(sum(push_any_three_buttons(buttons)))
+    print(sum(push_any_buttons(buttons)))
