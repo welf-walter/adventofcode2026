@@ -74,3 +74,14 @@ def parse_button(s: str) -> Button:
 
 def push_button(display: Display, button:Button) -> Display:
     return button.action(display)
+
+def push_any_three_buttons(buttons:list[Button]) -> list[Display]:
+    displays = set()
+    displays.add(0)
+    for b1 in buttons:
+        displays.add(b1.push(0))
+        for b2 in buttons:
+            displays.add(b2.push(b1.push(0)))
+            for b3 in buttons:
+                displays.add(b3.push(b2.push(b1.push(0))))
+    return list(sorted(displays))
