@@ -3,7 +3,7 @@ import re
 Display = int
 
 class Button:
-    def action(display:Display) -> Display:
+    def push(display:Display) -> Display:
         raise Exception("not implemented")
 
 class DigitButton(Button):
@@ -16,16 +16,22 @@ class DigitButton(Button):
         return self.digit
 
 class MulButton(Button):
-    regex = re.compile('\\[\\*(\d)\\]')
+    regex = re.compile('\\[\\*(\d+)\\]')
     def __init__(self, s:str):
         m = MulButton.regex.match(s)
         self.digit = int(m.group(1))
 
+    def push(self, display:Display) -> Display:
+        return display * self.digit
+
 class DivButton(Button):
-    regex = re.compile('\\[/(\d)\\]')
+    regex = re.compile('\\[/(\d+)\\]')
     def __init__(self, s:str):
         m = DivButton.regex.match(s)
         self.digit = int(m.group(1))
+
+    def push(self, display:Display) -> Display:
+        return display // self.digit
 
 class ReplButton(Button):
     regex = re.compile('\\[(\d)->(\d)]')
@@ -34,15 +40,29 @@ class ReplButton(Button):
         self.old = int(m.group(1))
         self.new = int(m.group(2))
 
+    def push(self, display:Display) -> Display:
+        return int(str(display).replace(str(self.old), str(self.new)))
+
 class OctButton(Button):
     regex = re.compile('\\[oct]')
     def __init__(self, s:str):
         pass
 
+    def push(self, display:Display) -> Display:
+        return int(oct(display)[2:])
+
+
 class BkspButton(Button):
     regex = re.compile('\\[bksp]')
     def __init__(self, s:str):
         pass
+
+    def push(self, display:Display) -> Display:
+        s = str(display)[:-1]
+        if s == "":
+            return 0
+        return int(s)
+
 
 buttonTypes = [DigitButton, MulButton, DivButton, ReplButton, OctButton, BkspButton]
 

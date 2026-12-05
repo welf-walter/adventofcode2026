@@ -28,5 +28,23 @@ class TestBarcode(unittest.TestCase):
 
         self.assertTrue(isinstance(b[5], day5.BkspButton))
 
+    def test_push(self):
+        s = "[3] [*11] [/7] [1->8] [0->8] [oct] [bksp]"
+
+        b = list(map(parse_button, s.split()))
+
+        self.assertEqual(b[0].push(0), 3)
+        self.assertEqual(b[1].push(0), 0)
+        self.assertEqual(b[1].push(123), 1353)
+        self.assertEqual(b[2].push(118), 16)
+        self.assertEqual(b[2].push(16), 2)
+        self.assertEqual(b[3].push(101), 808)
+        self.assertEqual(b[4].push(0), 8)
+        self.assertEqual(b[5].push(123), 173)
+        self.assertEqual(b[5].push(173), 255)
+        self.assertEqual(b[6].push(26), 2)
+        self.assertEqual(b[6].push(2), 0)
+
+
 if __name__ == '__main__':
     unittest.main()
