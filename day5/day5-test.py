@@ -34,6 +34,7 @@ class TestBarcode(unittest.TestCase):
         b = list(map(parse_button, s.split()))
 
         self.assertEqual(b[0].push(0), 3)
+        self.assertEqual(b[0].push(3), 33)
         self.assertEqual(b[1].push(0), 0)
         self.assertEqual(b[1].push(123), 1353)
         self.assertEqual(b[2].push(118), 16)

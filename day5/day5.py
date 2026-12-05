@@ -13,7 +13,7 @@ class DigitButton(Button):
         self.digit = int(m.group(1))
 
     def push(self, display:Display) -> Display:
-        return self.digit
+        return int(str(display)+str(self.digit))
 
 class MulButton(Button):
     regex = re.compile('\\[\\*(\d+)\\]')
