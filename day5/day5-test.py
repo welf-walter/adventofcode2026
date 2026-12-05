@@ -5,28 +5,28 @@ from day5 import parse_button
 class TestBarcode(unittest.TestCase):
 
     def test_parse(self):
-        b1 = parse_button("[9]")
-        self.assertTrue(isinstance(b1, day5.DigitButton))
-        self.assertEqual(b1.digit, 9)
 
-        b2 = parse_button("[*9]")
-        self.assertTrue(isinstance(b2, day5.MulButton))
-        self.assertEqual(b2.digit, 9)
+        s = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 
-        b3 = parse_button("[/2]")
-        self.assertTrue(isinstance(b3, day5.DivButton))
-        self.assertEqual(b3.digit, 2)
+        b = list(map(parse_button, s.split()))
+        self.assertEqual(len(b), 6)
 
-        b4 = parse_button("[1->9]")
-        self.assertTrue(isinstance(b4, day5.ReplButton))
-        self.assertEqual(b4.old, 1)
-        self.assertEqual(b4.new, 9)
+        self.assertTrue(isinstance(b[0], day5.DigitButton))
+        self.assertEqual(b[0].digit, 9)
 
-        b5 = parse_button("[oct]")
-        self.assertTrue(isinstance(b5, day5.OctButton))
+        self.assertTrue(isinstance(b[1], day5.MulButton))
+        self.assertEqual(b[1].digit, 9)
 
-        b6 = parse_button("[bksp]")
-        self.assertTrue(isinstance(b6, day5.BkspButton))
+        self.assertTrue(isinstance(b[2], day5.DivButton))
+        self.assertEqual(b[2].digit, 2)
+
+        self.assertTrue(isinstance(b[3], day5.ReplButton))
+        self.assertEqual(b[3].old, 1)
+        self.assertEqual(b[3].new, 9)
+
+        self.assertTrue(isinstance(b[4], day5.OctButton))
+
+        self.assertTrue(isinstance(b[5], day5.BkspButton))
 
 if __name__ == '__main__':
     unittest.main()
