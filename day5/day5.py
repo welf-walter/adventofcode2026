@@ -3,8 +3,14 @@ import re
 Display = int
 
 class Button:
-    def push(display:Display) -> Display:
+    def push(self, display:Display) -> Display:
         raise Exception("not implemented")
+
+    def push_safe(self, display:Display) -> Display:
+        new = self.push(display)
+        if new <= 9999:
+            return new
+        return display
 
 class DigitButton(Button):
     regex = re.compile('\\[(\d)\\]')
@@ -84,6 +90,20 @@ def push_any_three_buttons(buttons:list[Button]) -> list[Display]:
             displays.add(b2.push(b1.push(0)))
             for b3 in buttons:
                 displays.add(b3.push(b2.push(b1.push(0))))
+    return list(sorted(displays))
+
+def push_any_buttons(buttons:list[Button]) -> list[Display]:
+    displays = set()
+    todo = list()
+    displays.add(0)
+    todo.append(0)
+    while len(todo) > 0:
+        display = todo.pop()
+        for b1 in buttons:
+            new = b1.push_safe(display)
+            if not new in displays:
+                displays.add(new)
+                todo.append(new)
     return list(sorted(displays))
 
 if __name__ == '__main__':

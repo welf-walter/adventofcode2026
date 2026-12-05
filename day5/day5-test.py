@@ -52,6 +52,12 @@ class TestBarcode(unittest.TestCase):
         displays = day5.push_any_three_buttons(buttons)
         self.assertEqual(displays, [0,1,2,4,5,8,9,11,13,36,40,49,81,89,99,119,121,143,729,819,891,999])
 
+    def test_push_any_buttons(self):
+        s = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+        buttons = list(map(parse_button, s.split()))
+        displays = day5.push_any_buttons(buttons)
+        self.assertEqual(sum(displays), 35332647)
+
 
 if __name__ == '__main__':
     unittest.main()
