@@ -15,10 +15,17 @@ class TestBarcode(unittest.TestCase):
     def test_parse(self):
 
         (lights, connections) = parse_manual(manual)
-        self.assertEqual(lights, list(range(1,10)))
+        self.assertEqual(lights, set(range(1,10)))
         self.assertEqual(len(connections), 12)
         self.assertEqual(connections[8], (9,2))
         self.assertEqual(connections[9], (9,4))
+
+    def test_count_neighbours(self):
+        (lights, connections) = parse_manual(manual)
+        n = day6.count_neighbours(lights,connections)
+        self.assertEqual(n[4], day6.Edge)
+        self.assertEqual(n[1], day6.Border)
+        self.assertEqual(n[6], day6.Inside)
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,9 +1,10 @@
 Light = int
+Lights = set[Light]
 
 Connections = list[tuple[int]]
-Neighbours = list[Light]
 
-def parse_manual(s:str) -> tuple[set[Light],Connections]:
+
+def parse_manual(s:str) -> tuple[Lights,Connections]:
     lines = s.split("\n")
     lights = set()
     c = Connections()
@@ -16,4 +17,23 @@ def parse_manual(s:str) -> tuple[set[Light],Connections]:
             lights.add(a)
             lights.add(b)
             c.append((a,b))
-    return (list(sorted(lights)), c)
+    return (lights, c)
+
+Edge = 2 # an edge has two connections
+Border = 3 # a border hast three connections
+Inside = 4 # a light inside has four connections
+
+Neighbours = dict[Light, int]
+def count_neighbours(lights:Lights, connections:Connections) -> Neighbours:
+    n = dict()
+    for c in connections:
+        (a,b) = c
+        if a in n:
+            n[a] += 1
+        else:
+            n[a] = 1
+        if b in n:
+            n[b] += 1
+        else:
+            n[b] = 1
+    return n
