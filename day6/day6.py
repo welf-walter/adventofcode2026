@@ -37,3 +37,13 @@ def count_neighbours(lights:Lights, connections:Connections) -> Neighbours:
         else:
             n[b] = 1
     return n
+
+def get_border_lights(connections:Connections, neighbours: Neighbours) -> Lights:
+    lights = Lights()
+    for n in neighbours:
+        match neighbours[n]:
+            case 2 | 3 : lights.add(n)
+            case 4: pass
+            case x: raise Exception(f"Unexpected neighbourcount {x}")
+
+    return lights

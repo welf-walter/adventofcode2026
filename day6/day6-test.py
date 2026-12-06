@@ -27,5 +27,11 @@ class TestBarcode(unittest.TestCase):
         self.assertEqual(n[1], day6.Border)
         self.assertEqual(n[6], day6.Inside)
 
+    def test_get_border_lights(self):
+        (lights, connections) = parse_manual(manual)
+        n = day6.count_neighbours(lights,connections)
+        borders = day6.get_border_lights(connections, n)
+        self.assertEqual(borders, {4,9,2,1,5,3,8,7})
+
 if __name__ == '__main__':
     unittest.main()
