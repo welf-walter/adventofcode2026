@@ -67,3 +67,11 @@ def find_center(connections:Connections) -> Light:
             return si
         borders = get_border_lights(c, n)
         c = remove_lights_from_connections(borders, connections)
+
+if __name__ == '__main__':
+    with open('input6.txt', 'r') as input_file:
+        input = input_file.read()
+
+    (lights, connections) = parse_manual(input)
+    center = find_center(connections)
+    print(center)
