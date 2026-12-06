@@ -50,3 +50,20 @@ def get_border_lights(connections:Connections, neighbours: Neighbours) -> Lights
 
 def remove_lights_from_connections(to_remove:Lights, connections:Connections) -> Connections:
     return list(filter(lambda ab: not ab[0] in to_remove and not ab[1] in to_remove, connections))
+
+def find_single_inside(neighbours:Neighbours) -> Light:
+    insides = list(filter(lambda n: neighbours[n] == Inside, neighbours))
+    if len(insides) == 1:
+        return insides[0]
+    else:
+        return None
+
+def find_center(connections:Connections) -> Light:
+    c = connections
+    while len(c) > 0:
+        n = count_neighbours(c)
+        si = find_single_inside(n)
+        if si != None:
+            return si
+        borders = get_border_lights(c, n)
+        c = remove_lights_from_connections(borders, connections)

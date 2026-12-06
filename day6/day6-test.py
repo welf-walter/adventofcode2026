@@ -43,6 +43,11 @@ class TestBarcode(unittest.TestCase):
         self.assertEqual(n[9], 2)
         self.assertEqual(n[7], 2)
 
+    def test_find_center(self):
+        (lights, connections) = parse_manual(manual)
+        center = day6.find_center(connections)
+        self.assertEqual(center, 6)
+
 
 if __name__ == '__main__':
     unittest.main()
