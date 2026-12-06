@@ -24,7 +24,7 @@ Border = 3 # a border hast three connections
 Inside = 4 # a light inside has four connections
 
 Neighbours = dict[Light, int]
-def count_neighbours(lights:Lights, connections:Connections) -> Neighbours:
+def count_neighbours(connections:Connections) -> Neighbours:
     n = dict()
     for c in connections:
         (a,b) = c
@@ -47,3 +47,6 @@ def get_border_lights(connections:Connections, neighbours: Neighbours) -> Lights
             case x: raise Exception(f"Unexpected neighbourcount {x}")
 
     return lights
+
+def remove_lights_from_connections(to_remove:Lights, connections:Connections) -> Connections:
+    return list(filter(lambda ab: not ab[0] in to_remove and not ab[1] in to_remove, connections))

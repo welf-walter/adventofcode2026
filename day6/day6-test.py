@@ -22,16 +22,27 @@ class TestBarcode(unittest.TestCase):
 
     def test_count_neighbours(self):
         (lights, connections) = parse_manual(manual)
-        n = day6.count_neighbours(lights,connections)
+        n = day6.count_neighbours(connections)
         self.assertEqual(n[4], day6.Edge)
         self.assertEqual(n[1], day6.Border)
         self.assertEqual(n[6], day6.Inside)
 
     def test_get_border_lights(self):
         (lights, connections) = parse_manual(manual)
-        n = day6.count_neighbours(lights,connections)
+        n = day6.count_neighbours(connections)
         borders = day6.get_border_lights(connections, n)
         self.assertEqual(borders, {4,9,2,1,5,3,8,7})
+
+    def test_remove_lights(self):
+        (lights, connections) = parse_manual(manual)
+        n = day6.count_neighbours(connections)
+        con2 = day6.remove_lights_from_connections({1,6}, connections)
+        n = day6.count_neighbours(con2)
+        self.assertEqual(1 in n, False)
+        self.assertEqual(n[4], 1)
+        self.assertEqual(n[9], 2)
+        self.assertEqual(n[7], 2)
+
 
 if __name__ == '__main__':
     unittest.main()
