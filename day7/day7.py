@@ -92,7 +92,7 @@ class BetweenInstruction(Instruction):
             mem[self.b] = instructions[self.b].coordinates(mem, instructions)
         a = mem[self.a]
         b = mem[self.b]
-        return ((a[0] + b[0])/2, (a[1] + b[1])/2)
+        return ((a[0] + b[0])//2, (a[1] + b[1])//2)
 
 
 InstructionTypes = (AbsoluteInstruction, RelativeInstruction, BetweenInstruction)
@@ -109,3 +109,11 @@ def parse_all(s:str) -> Instructions:
         i = parse(line)
         instructions[i.location] = i
     return instructions
+
+if __name__ == '__main__':
+    with open('input7.txt', 'r') as input_file:
+        input = input_file.read()
+
+    instructions = parse_all(input)
+    shovel = instructions["SHOVEL"].coordinates(Memory(), instructions)
+    print(f"{shovel[0]},{shovel[1]}")
