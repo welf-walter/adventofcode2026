@@ -2,12 +2,14 @@ import re
 
 Location = str
 Coordinates = tuple[int, int]
+Memory = dict[Location, Coordinates]
+Instructions = dict[Location, Coordinates]
 
 class Instruction:
     def __init__(self, location:Location):
         self.location = location
 
-    def coordinates() -> Coordinates:
+    def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         raise Exception("abstract method not implemented")
 
 class AbsoluteInstruction(Instruction):
@@ -31,6 +33,9 @@ class AbsoluteInstruction(Instruction):
         m = AbsoluteInstruction.pattern.fullmatch(s)
         return AbsoluteInstruction(m.group(1), m.group(2), m.group(3))
 
+    def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
+        return (self.x,self.y)
+
 class RelativeInstruction(Instruction):
     pattern = re.compile("(\w+) is (.\d+),(.\d+) from (\w+)")
 
@@ -53,6 +58,12 @@ class RelativeInstruction(Instruction):
         m = RelativeInstruction.pattern.fullmatch(s)
         return RelativeInstruction(m.group(1), m.group(2), m.group(3), m.group(4))
 
+    def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
+        if not self.anchor in mem:
+            mem[self.anchor] = instructions[self.anchor].coordinates()
+        a = mem[self.anchor]
+        return (a.x + self.dx,a.y + self.dy)
+
 class BetweenInstruction(Instruction):
     pattern = re.compile("(\w+) is between (\w+) and (\w+)")
 
@@ -74,9 +85,27 @@ class BetweenInstruction(Instruction):
         m = BetweenInstruction.pattern.fullmatch(s)
         return BetweenInstruction(m.group(1), m.group(2), m.group(3))
 
+    def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
+        if not self.a in mem:
+            mem[self.a] = instructions[self.a].coordinates()
+        if not self.b in mem:
+            mem[self.b] = instructions[self.b].coordinates()
+        a = mem[self.a]
+        b = mem[self.b]
+        return ((a.x + b.x)/2, (a.y + b.y)/2)
+
+
 InstructionTypes = (AbsoluteInstruction, RelativeInstruction, BetweenInstruction)
 
 def parse(s:str) -> Instruction:
     for type in InstructionTypes:
         if type.matches(s):
             return type.parse(s)
+
+def parse_all(s:str) -> Instructions:
+    lines = s.split("\n")
+    instructions = Instructions()
+    for line in lines:
+        i = parse(line)
+        instructions[i.location] = i
+    return instructions

@@ -26,5 +26,8 @@ class TestInstruction(unittest.TestCase):
         self.assertEqual(parse(lines[6]), AbsoluteInstruction("F", 9960, 13817))
         self.assertEqual(parse(lines[7]), BetweenInstruction("D", "E", "B"))
 
+        instructions = day7.parse_all(example)
+        self.assertEqual(parse(lines[4]), instructions["G"])
+
 if __name__ == '__main__':
     unittest.main()
