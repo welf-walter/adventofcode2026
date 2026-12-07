@@ -18,8 +18,8 @@ class AbsoluteInstruction(Instruction):
 
     def __init__(self, location, x, y):
         self.location = location
-        self.x = x
-        self.y = y
+        self.x = int(x)
+        self.y = int(y)
 
     def __eq__(self, other): 
         if not isinstance(other, AbsoluteInstruction):
@@ -39,8 +39,8 @@ class RelativeInstruction(Instruction):
 
     def __init__(self, location, dx, dy, anchor):
         self.location = location
-        self.dx = dx
-        self.dy = dy
+        self.dx = int(dx)
+        self.dy = int(dy)
         self.anchor = anchor
 
     def __eq__(self, other): 

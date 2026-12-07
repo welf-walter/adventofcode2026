@@ -15,11 +15,7 @@ D is between E and B"""
 class TestInstruction(unittest.TestCase):
 
     def test_parse(self):
-        self.assertTrue(AbsoluteInstruction("A", 10606, 13707) == AbsoluteInstruction("A", 10606, 13707))
-        self.assertEqual(AbsoluteInstruction("A", 10606, 13707), AbsoluteInstruction("A", 10606, 13707))
-
         lines = example.split("\n")
-        print(parse(lines[0]))
         self.assertTrue(parse(lines[0]) == AbsoluteInstruction("A", 10606, 13707))
         self.assertEqual(parse(lines[0]), AbsoluteInstruction("A", 10606, 13707))
         self.assertEqual(parse(lines[1]), RelativeInstruction("B", +17, -161, "A"))
