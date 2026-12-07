@@ -60,6 +60,8 @@ class RelativeInstruction(Instruction):
 
     def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         if not self.anchor in mem:
+            if not self.anchor in instructions:
+                raise Exception(f"Undefined instruction {self.anchor} for {self.location}")
             mem[self.anchor] = instructions[self.anchor].coordinates(mem, instructions)
         a = mem[self.anchor]
         return (a[0] + self.dx,a[1] + self.dy)
@@ -87,8 +89,12 @@ class BetweenInstruction(Instruction):
 
     def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         if not self.a in mem:
+            if not self.a in instructions:
+                raise Exception(f"Undefined instruction {self.a} for {self.location}")
             mem[self.a] = instructions[self.a].coordinates(mem, instructions)
         if not self.b in mem:
+            if not self.b in instructions:
+                raise Exception(f"Undefined instruction {self.b} for {self.location}")
             mem[self.b] = instructions[self.b].coordinates(mem, instructions)
         a = mem[self.a]
         b = mem[self.b]
@@ -115,5 +121,12 @@ if __name__ == '__main__':
         input = input_file.read()
 
     instructions = parse_all(input)
-    shovel = instructions["SHOVEL"].coordinates(Memory(), instructions)
+    mem = Memory()
+    shovel = instructions["SHOVEL"].coordinates(mem, instructions)
     print(f"{shovel[0]},{shovel[1]}")
+
+    # todo: we need to also used inverse instructions:
+    # if Q is -62,-62 from H
+    # then H is 62, 62 from Q
+    x = instructions["X"].coordinates(mem, instructions)
+    print(f"{x[0]},{x[1]}")
