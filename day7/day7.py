@@ -11,6 +11,8 @@ class Instruction:
 
     def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         raise Exception("abstract method not implemented")
+    def add_to_instructions(self, instructions:Instructions):
+        instructions[self.location] = self
 
 class AbsoluteInstruction(Instruction):
     pattern = re.compile("(\w+) is at (\d+),(\d+)")
@@ -66,6 +68,10 @@ class RelativeInstruction(Instruction):
         a = mem[self.anchor]
         return (a[0] + self.dx,a[1] + self.dy)
 
+    def add_to_instructions(self, instructions:Instructions):
+        instructions[self.location] = self
+        instructions[self.anchor] = RelativeInstruction(self.anchor, -self.dx, -self.dy, self.location)
+
 class BetweenInstruction(Instruction):
     pattern = re.compile("(\w+) is between (\w+) and (\w+)")
 
@@ -100,6 +106,38 @@ class BetweenInstruction(Instruction):
         b = mem[self.b]
         return ((a[0] + b[0])//2, (a[1] + b[1])//2)
 
+    def add_to_instructions(self, instructions:Instructions):
+        instructions[self.location] = self
+        instructions[self.a] = BeyondInstruction(self.a, self.location, self.b)
+        instructions[self.b] = BeyondInstruction(self.b, self.location, self.a)
+
+class BeyondInstruction(Instruction):
+    #pattern = re.compile("(\w+) is beyond (\w+) from (\w+)")
+
+    def __init__(self, location, a, b):
+        self.location = location
+        self.a = a
+        self.b = b
+
+    def __eq__(self, other): 
+        if not isinstance(other, BetweenInstruction):
+            # don't attempt to compare against unrelated types
+            return NotImplemented
+        return self.location == other.location and self.a == other.a and self.b == other.b
+
+    def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
+        if not self.a in mem:
+            if not self.a in instructions:
+                raise Exception(f"Undefined instruction {self.a} for {self.location}")
+            mem[self.a] = instructions[self.a].coordinates(mem, instructions)
+        if not self.b in mem:
+            if not self.b in instructions:
+                raise Exception(f"Undefined instruction {self.b} for {self.location}")
+            mem[self.b] = instructions[self.b].coordinates(mem, instructions)
+        a = mem[self.a]
+        b = mem[self.b]
+        return (b[0] + 2*(a[0]-b[0]), b[1] + 2*(a[1]- a[1]))
+
 
 InstructionTypes = (AbsoluteInstruction, RelativeInstruction, BetweenInstruction)
 
@@ -113,7 +151,7 @@ def parse_all(s:str) -> Instructions:
     instructions = Instructions()
     for line in lines:
         i = parse(line)
-        instructions[i.location] = i
+        i.add_to_instructions(instructions)
     return instructions
 
 if __name__ == '__main__':
@@ -128,5 +166,8 @@ if __name__ == '__main__':
     # todo: we need to also used inverse instructions:
     # if Q is -62,-62 from H
     # then H is 62, 62 from Q
+    # but instructions are not uniquely defined:
+    #   KC is between PHHH and H
+    #   KC is -113,-45 from NCPG
     x = instructions["X"].coordinates(mem, instructions)
     print(f"{x[0]},{x[1]}")
