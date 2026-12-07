@@ -60,9 +60,9 @@ class RelativeInstruction(Instruction):
 
     def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         if not self.anchor in mem:
-            mem[self.anchor] = instructions[self.anchor].coordinates()
+            mem[self.anchor] = instructions[self.anchor].coordinates(mem, instructions)
         a = mem[self.anchor]
-        return (a.x + self.dx,a.y + self.dy)
+        return (a[0] + self.dx,a[1] + self.dy)
 
 class BetweenInstruction(Instruction):
     pattern = re.compile("(\w+) is between (\w+) and (\w+)")
@@ -87,12 +87,12 @@ class BetweenInstruction(Instruction):
 
     def coordinates(self, mem:Memory, instructions:Instructions) -> Coordinates:
         if not self.a in mem:
-            mem[self.a] = instructions[self.a].coordinates()
+            mem[self.a] = instructions[self.a].coordinates(mem, instructions)
         if not self.b in mem:
-            mem[self.b] = instructions[self.b].coordinates()
+            mem[self.b] = instructions[self.b].coordinates(mem, instructions)
         a = mem[self.a]
         b = mem[self.b]
-        return ((a.x + b.x)/2, (a.y + b.y)/2)
+        return ((a[0] + b[0])/2, (a[1] + b[1])/2)
 
 
 InstructionTypes = (AbsoluteInstruction, RelativeInstruction, BetweenInstruction)

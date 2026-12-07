@@ -16,7 +16,6 @@ class TestInstruction(unittest.TestCase):
 
     def test_parse(self):
         lines = example.split("\n")
-        self.assertTrue(parse(lines[0]) == AbsoluteInstruction("A", 10606, 13707))
         self.assertEqual(parse(lines[0]), AbsoluteInstruction("A", 10606, 13707))
         self.assertEqual(parse(lines[1]), RelativeInstruction("B", +17, -161, "A"))
         self.assertEqual(parse(lines[2]), RelativeInstruction("C", -91, +60, "D"))
@@ -28,6 +27,13 @@ class TestInstruction(unittest.TestCase):
 
         instructions = day7.parse_all(example)
         self.assertEqual(parse(lines[4]), instructions["G"])
+
+    def test_coordinates(self):
+        instructions = day7.parse_all(example)
+        mem = day7.Memory()
+        self.assertEqual(instructions["A"].coordinates(mem, instructions), (10606,13707))
+        self.assertEqual(instructions["B"].coordinates(mem, instructions), (10623,13546))
+        self.assertEqual(instructions["SHOVEL"].coordinates(mem, instructions), (10185,13797))
 
 if __name__ == '__main__':
     unittest.main()
