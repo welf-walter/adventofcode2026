@@ -1,5 +1,5 @@
 import unittest
-from day8 import parse, extend, find_password
+from day8 import parse, extend, find_password, find_password_index
 
 example = """Seed: abcde
 Password start: 60
@@ -42,6 +42,13 @@ class TestInstruction(unittest.TestCase):
         (seed, pwstart, pwlen) = parse(example)
         pw = find_password(seed, pwstart, pwlen)
         self.assertEqual(pw, "dceacbed")
+
+    def test_find_password_index(self):
+        (seed, pwstart, pwlen) = parse(example)
+        for index in range(1,10):
+            pw = find_password(seed, index+len(seed), 1)
+            pwindex = find_password_index(seed, index+len(seed))
+            self.assertEqual(pw, seed[pwindex-1])
 
 if __name__ == '__main__':
     unittest.main()
