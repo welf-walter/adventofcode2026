@@ -45,7 +45,7 @@ class TestInstruction(unittest.TestCase):
 
     def test_find_password_index(self):
         (seed, pwstart, pwlen) = parse(example)
-        for index in range(1,10):
+        for index in range(1,15):
             pw = find_password(seed, index+len(seed), 1)
             pwindex = find_password_index(seed, index+len(seed))
             self.assertEqual(pw, seed[pwindex-1])
