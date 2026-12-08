@@ -21,6 +21,7 @@ def find_password(seed:Seed, pw_start:int, pw_len:int):
     raise NotImplemented
 
 def extended(i):
+    #block = int(-1/2 +- (Math.sqrt(1/4-2+2*i)))
     match i:
         # Block 1 starts at 1
         case 1:return 1
@@ -49,6 +50,11 @@ def extended(i):
 
         # Block n starts at 1 + (1+n)*n/2 = 1 + 1/2*n + 1/2*nn
     return NotImplemented
+
+# 1/2*n + 1/2*nn + (1-start) = 0
+# nn + n + (2-2*start) = 0
+# n = -1/2 +- (sqrt(1/4-2+2*start))
+
 
 def find_password_index(seed:Seed, index:int):
     i = index
