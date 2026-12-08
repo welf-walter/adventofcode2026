@@ -19,3 +19,11 @@ def find_password(seed:Seed, pw_start:int, pw_len:int):
             return s[pw_start-1:pw_start+pw_len-1]
         s = extend(s, step)
     raise NotImplemented
+
+if __name__ == '__main__':
+    with open('input8.txt', 'r') as input_file:
+        input = input_file.read()
+
+    (seed, pwstart, pwlen) = parse(input)
+    pw = find_password(seed, pwstart, pwlen)
+    print(pw)
