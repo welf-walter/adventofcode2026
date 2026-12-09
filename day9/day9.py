@@ -3,9 +3,10 @@ traces = list("|-F7LJ")
 
 Mainboard = list[str]
 
-def add_traces(old:Mainboard) -> Mainboard:
+def add_traces(old:Mainboard) -> tuple[Mainboard,int]:
     h = len(old)
     w = len(old[0])
+    changes = 0
     newlines = []
     for y in range(h):
         line = old[y]
@@ -36,6 +37,7 @@ def add_traces(old:Mainboard) -> Mainboard:
                         c = "F"
                     else:
                         raise NotImplemented
+                    changes += 1
             if c == ".":
                 # can we be sure we can not connect?
                 left = x == 0 or line[x-1] in "#|7J"
@@ -60,6 +62,38 @@ def add_traces(old:Mainboard) -> Mainboard:
                         c = "J"
                     else:
                         raise NotImplemented
+                    changes += 1
             newline = newline + c
         newlines.append(newline)
-    return newlines
+    return (newlines, changes)
+
+def add_all_traces(old:Mainboard) -> Mainboard:
+    while True:
+        (new_mb, changes) = add_traces(old)
+        #print("\n".join(new_mb))
+        #print(f"{changes}")
+        if changes == 0:
+            return new_mb
+        old = new_mb
+
+def trace_cost(trace) -> int:
+    match trace:
+        case "|": return 2
+        case "-": return 3
+        case "F": return 5
+        case "7": return 7
+        case "L": return 11
+        case "J": return 13
+    return 0
+
+def calculate_costs(mainboard:Mainboard) -> int:
+    costs = 0
+    h = len(mainboard)
+    w = len(mainboard[0])
+    for y in range(h):
+        line = mainboard[y]
+        for x in range(w):
+            posfactor = 1 + y + x * 1000
+            #print(f"{trace_cost(line[x])}*{posfactor}")
+            costs += trace_cost(line[x]) * posfactor
+    return costs
