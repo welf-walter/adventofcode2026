@@ -22,7 +22,14 @@ F.....
 L.J#LJ""".split("\n")
         self.assertEqual(mainboard1, mainboard1exp)
         mainboard2 = add_traces(mainboard1)
-        print("\n".join(mainboard1))
+        mainboard2exp = """F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ""".split("\n")
+        self.assertEqual(mainboard1, mainboard1exp)
+        #print("\n".join(mainboard2))
         mainboard3 = add_traces(mainboard2)
         self.assertEqual(mainboard3, mainboard2)
 
