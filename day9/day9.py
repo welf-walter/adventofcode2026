@@ -97,3 +97,11 @@ def calculate_costs(mainboard:Mainboard) -> int:
             #print(f"{trace_cost(line[x])}*{posfactor}")
             costs += trace_cost(line[x]) * posfactor
     return costs
+
+if __name__ == '__main__':
+    with open('input9.txt', 'r') as input_file:
+        input = input_file.read()
+
+    mainboard = add_all_traces(input.split("\n"))
+    costs = calculate_costs(mainboard)
+    print(costs)
