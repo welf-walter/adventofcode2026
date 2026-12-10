@@ -78,6 +78,7 @@ def move_robot_to_shelter(robot:Position, shelters: Shelters, m:map) -> int:
                 if not next in cost_per_position or cost_per_position[next] > newcost:
                     cost_per_position[next] = newcost
                     todo.append((next,newcost))
+        todo.sort(key=lambda tuple: -tuple[1])
     raise Exception(f"No solution found for {robot}")
 
 def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
