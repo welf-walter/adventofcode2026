@@ -84,5 +84,14 @@ def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
     product = 1
     for robot in robots:
         c = move_robot_to_shelter(robot, shelters, m)
+        print(c)
         product *= c
     return product
+
+if __name__ == '__main__':
+    with open('input10.txt', 'r') as input_file:
+        input = input_file.read()
+
+    (mymap, robots,shelter) = parse(input)
+    costs = move_robots_to_shelter(robots, shelter, mymap)
+    print(costs)
