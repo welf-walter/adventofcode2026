@@ -1,5 +1,5 @@
 import unittest
-from day10 import parse, move_robot_to_shelter
+from day10 import parse, move_robot_to_shelter, move_robots_to_shelter
 
 example1 = """###################
 #@#...#@....#@....#
@@ -27,6 +27,10 @@ class TestRobots(unittest.TestCase):
         c2 = move_robot_to_shelter(robots[2], shelter, mymap)
         self.assertEqual(c2, 12)
 
+    def test_move_robots_to_shelter(self):
+        (mymap, robots,shelter) = parse(example1)
+        c = move_robots_to_shelter(robots, shelter, mymap)
+        self.assertEqual(c, 8*8*12)
 
 if __name__ == '__main__':
     unittest.main()

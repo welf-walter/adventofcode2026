@@ -79,3 +79,10 @@ def move_robot_to_shelter(robot:Position, shelters: Shelters, m:map) -> int:
                     cost_per_position[next] = newcost
                     todo.append((next,newcost))
     raise Exception(f"No solution found for {robot}")
+
+def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
+    product = 1
+    for robot in robots:
+        c = move_robot_to_shelter(robot, shelters, m)
+        product *= c
+    return product
