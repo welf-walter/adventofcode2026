@@ -82,6 +82,7 @@ def run_program_inverse(instructions, endvalue) -> list[int]:
         for e in ends:
             starts.update(i.execute_inverse(e))
         ends = starts
+        print(f"{len(starts)} -> {len(ends)}")
     return list(sorted(starts))
 
 
@@ -99,12 +100,5 @@ if __name__ == '__main__':
     print(acc)
 
     # part 2
-    locations2026 = list()
-    for start in range(100000):
-        acc = start
-        for i in instructions:
-            acc = i.execute(acc)
-        if acc == 2026:
-            print(start)
-            locations2026.append(start)
+    locations2026 = run_program_inverse(instructions, 2026)
     print(locations2026)
