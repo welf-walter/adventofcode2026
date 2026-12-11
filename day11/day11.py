@@ -76,12 +76,12 @@ class Instruction:
         return possible_start
 
 def run_program_inverse(instructions, endvalue, ip) -> set[int]:
-    if ip == 0:
+    if ip < 0:
         return {endvalue}
 
     i = instructions[ip]
     starts = i.execute_inverse(endvalue)
-    print(f"{starts} -> {endvalue}")
+    print(f"{ '/' * ip } {starts} -> {endvalue}")
     match len(starts):
         case 0:
             return set()
