@@ -1,5 +1,5 @@
 import unittest
-from day11 import Instruction, Condition
+from day11 import Instruction, Condition, run_program_inverse
 
 example = """acc = acc + 48 if acc < 460
 acc = 1538 - acc
@@ -63,14 +63,7 @@ class TestInstruction(unittest.TestCase):
         lines = example.split("\n")
         instructions = list(map(Instruction.parse,lines))
 
-        locations2026 = list()
-        for start in range(1000):
-            acc = start
-            for i in instructions:
-                acc = i.execute(acc)
-            if acc == 2026:
-                #print(start)
-                locations2026.append(start)
+        locations2026 = run_program_inverse(instructions, 2026)
 
         expected2026 = [412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
             448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,

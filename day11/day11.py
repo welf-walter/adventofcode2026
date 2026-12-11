@@ -75,6 +75,16 @@ class Instruction:
             possible_start.append(newacc)
         return possible_start
 
+def run_program_inverse(instructions, endvalue) -> list[int]:
+    ends = [endvalue]
+    for i in reversed(instructions):
+        starts = set()
+        for e in ends:
+            starts.update(i.execute_inverse(e))
+        ends = starts
+    return list(sorted(starts))
+
+
 if __name__ == '__main__':
     with open('input11.txt', 'r') as input_file:
         input = input_file.read()
