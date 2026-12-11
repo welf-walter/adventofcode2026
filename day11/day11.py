@@ -16,6 +16,13 @@ class Condition:
     def __eq__(self, other):
         return self.operator == other.operator and self.comparand == other.comparand
 
+    def eval(self, acc:int) -> bool:
+        match self.operator:
+            case Condition.IS_GREATER:
+                return acc > self.comparand
+            case Condition.IS_LOWER:
+                return acc < self.comparand
+
 class Instruction:
     def __init__(self, subacc:bool, to_add:int, condition:Condition):
         self.subacc = subacc
@@ -44,3 +51,12 @@ class Instruction:
              return Instruction(True, int(m.group(1)), condition)
              
         raise Exception(f"Could not parse {line}")
+
+    def execute(self, acc:int) -> int:
+        if not self.condition is None:
+            if not self.condition.eval(acc):
+                return acc
+        if self.subacc:
+            return self.to_add - acc
+        else:
+            return acc + self.to_add

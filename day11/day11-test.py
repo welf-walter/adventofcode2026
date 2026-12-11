@@ -27,6 +27,18 @@ class TestInstruction(unittest.TestCase):
         i1 = Instruction.parse(lines[1])
         self.assertEqual(i1, Instruction(True, 1538, None))
 
+    def test_execute(self):
+        i1 = Instruction.parse("acc = acc + 10 if acc < 100")
+        self.assertEqual(i1.execute(90), 100)
+        self.assertEqual(i1.execute(100), 100)
+
+        lines = example.split("\n")
+        instructions = list(map(Instruction.parse,lines))
+
+        acc = 2026
+        for i in instructions:
+            acc = i.execute(acc)
+        self.assertEqual(acc, 3545)
 
 if __name__ == '__main__':
     unittest.main()
