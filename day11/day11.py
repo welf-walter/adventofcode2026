@@ -75,15 +75,20 @@ class Instruction:
             possible_start.append(newacc)
         return possible_start
 
-def run_program_inverse(instructions, endvalue) -> list[int]:
-    ends = [endvalue]
-    for i in reversed(instructions):
-        starts = set()
-        for e in ends:
-            starts.update(i.execute_inverse(e))
-        ends = starts
-        print(f"{len(starts)} -> {len(ends)}")
-    return list(sorted(starts))
+def run_program_inverse(instructions, endvalue) -> set[int]:
+    while len(instructions) > 0:
+        i = instructions.pop()
+        starts = i.execute_inverse(endvalue)
+        print(f"{starts} -> {endvalue}")
+        assert(len(starts) in [0,1,2])
+        if len(starts) == 0:
+            return set()
+        if len(starts) == 2:
+            a = run_program_inverse(instructions, starts[0])
+            b = run_program_inverse(instructions, starts[1])
+            return a | b
+        endvalue = starts[0]
+    return {endvalue}
 
 
 if __name__ == '__main__':
