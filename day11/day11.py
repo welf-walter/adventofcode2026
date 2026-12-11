@@ -60,3 +60,15 @@ class Instruction:
             return self.to_add - acc
         else:
             return acc + self.to_add
+
+if __name__ == '__main__':
+    with open('input11.txt', 'r') as input_file:
+        input = input_file.read()
+
+    lines = input.split("\n")
+    instructions = list(map(Instruction.parse,lines))
+
+    acc = 2026
+    for i in instructions:
+        acc = i.execute(acc)
+    print(acc)
