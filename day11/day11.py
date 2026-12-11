@@ -49,7 +49,7 @@ class Instruction:
              if not m.group(2) is None:
                   condition = Condition(m.group(3), int(m.group(4)))
              return Instruction(True, int(m.group(1)), condition)
-             
+
         raise Exception(f"Could not parse {line}")
 
     def execute(self, acc:int) -> int:
@@ -75,13 +75,24 @@ class Instruction:
             possible_start.append(newacc)
         return possible_start
 
+was_there = set()
+
 def run_program_inverse(instructions, endvalue, ip) -> set[int]:
+
+    # avoid duplicate effort
+    if (endvalue, ip) in was_there:
+        print("x")
+        return set()
+    was_there.add((endvalue,ip))
+
     if ip < 0:
         return {endvalue}
 
     i = instructions[ip]
     starts = i.execute_inverse(endvalue)
-    print(f"{ '/' * ip } {starts} -> {endvalue}")
+    #if ip % 10 == 0:
+    #print(f"{ ip }: {starts} -> {endvalue}")
+    #print(f"{ '/' * ip / 10 } {starts} -> {endvalue}")
     match len(starts):
         case 0:
             return set()
