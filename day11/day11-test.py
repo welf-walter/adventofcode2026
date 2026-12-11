@@ -40,6 +40,25 @@ class TestInstruction(unittest.TestCase):
             acc = i.execute(acc)
         self.assertEqual(acc, 3545)
 
+    def test_execute_inverse(self):
+        i0a = Instruction.parse("acc = acc + 10")
+        self.assertEqual(i0a.execute_inverse(100), [90])
+
+        i0b = Instruction.parse("acc = 10 - acc")
+        self.assertEqual(i0b.execute_inverse(100), [-90])
+
+        i1 = Instruction.parse("acc = acc + 10 if acc < 100")
+        self.assertEqual(i1.execute_inverse(100), [90, 100])
+
+        lines = example.split("\n")
+        instructions = list(map(Instruction.parse,lines))
+
+        acc = 2026
+        for i in instructions:
+            acc = i.execute(acc)
+        self.assertEqual(acc, 3545)
+
+
     def test_part2(self):
         lines = example.split("\n")
         instructions = list(map(Instruction.parse,lines))

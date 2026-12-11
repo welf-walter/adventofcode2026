@@ -61,6 +61,20 @@ class Instruction:
         else:
             return acc + self.to_add
 
+    def execute_inverse(self, newacc:int) -> list[int]:
+        if self.subacc:
+            oldacc = self.to_add - newacc
+        else:
+            oldacc = newacc - self.to_add
+        if self.condition is None:
+            return [oldacc]
+        possible_start = []
+        if self.condition.eval(oldacc):
+            possible_start.append(oldacc)
+        if not self.condition.eval(newacc):
+            possible_start.append(newacc)
+        return possible_start
+
 if __name__ == '__main__':
     with open('input11.txt', 'r') as input_file:
         input = input_file.read()
@@ -68,7 +82,19 @@ if __name__ == '__main__':
     lines = input.split("\n")
     instructions = list(map(Instruction.parse,lines))
 
+    # part 1
     acc = 2026
     for i in instructions:
         acc = i.execute(acc)
     print(acc)
+
+    # part 2
+    locations2026 = list()
+    for start in range(100000):
+        acc = start
+        for i in instructions:
+            acc = i.execute(acc)
+        if acc == 2026:
+            print(start)
+            locations2026.append(start)
+    print(locations2026)
