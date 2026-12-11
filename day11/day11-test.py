@@ -63,7 +63,7 @@ class TestInstruction(unittest.TestCase):
         lines = example.split("\n")
         instructions = list(map(Instruction.parse,lines))
 
-        locations2026 = run_program_inverse(instructions, 2026)
+        locations2026 = run_program_inverse(instructions, 2026, len(instructions)-1)
 
         expected2026 = [412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
             448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,

@@ -75,20 +75,24 @@ class Instruction:
             possible_start.append(newacc)
         return possible_start
 
-def run_program_inverse(instructions, endvalue) -> set[int]:
-    while len(instructions) > 0:
-        i = instructions.pop()
-        starts = i.execute_inverse(endvalue)
-        print(f"{starts} -> {endvalue}")
-        assert(len(starts) in [0,1,2])
-        if len(starts) == 0:
+def run_program_inverse(instructions, endvalue, ip) -> set[int]:
+    if ip == 0:
+        return {endvalue}
+
+    i = instructions[ip]
+    starts = i.execute_inverse(endvalue)
+    print(f"{starts} -> {endvalue}")
+    match len(starts):
+        case 0:
             return set()
-        if len(starts) == 2:
-            a = run_program_inverse(instructions, starts[0])
-            b = run_program_inverse(instructions, starts[1])
+        case 1:
+            return run_program_inverse(instructions, starts[0], ip - 1)
+        case 2:
+            a = run_program_inverse(instructions, starts[0], ip - 1)
+            b = run_program_inverse(instructions, starts[1], ip - 1)
             return a | b
-        endvalue = starts[0]
-    return {endvalue}
+        case x:
+            raise Exception(x)
 
 
 if __name__ == '__main__':
@@ -105,5 +109,5 @@ if __name__ == '__main__':
     print(acc)
 
     # part 2
-    locations2026 = run_program_inverse(instructions, 2026)
+    locations2026 = run_program_inverse(instructions, 2026, len(instructions)-1)
     print(locations2026)
