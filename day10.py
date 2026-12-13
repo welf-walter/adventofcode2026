@@ -1,5 +1,6 @@
 import opt
 from enum import Enum
+from functools import reduce
 
 Map = list[list[bool]]
 
@@ -96,6 +97,7 @@ if __name__ == '__main__':
     with open('input10.txt', 'r') as input_file:
         input = input_file.read()
 
-    (mymap, robots,shelter) = parse(input)
-    costs = move_robots_to_shelter(robots, shelter, mymap)
-    print(costs)
+    regions = parse(input)
+    region_costs = map(calc_region_costs, regions)
+    costs_product = reduce(lambda agg,val:agg*val, region_costs)
+    print(costs_product)
