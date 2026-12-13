@@ -8,10 +8,10 @@ class TestState(opt.State):
     def __str__(self):
         return str(f"[{ self.value }]")
 
-def double(before:TestState) -> TestState:
+def double(before:TestState, context:None) -> TestState:
         return TestState(before.value * 2)
 
-def decrement(before:TestState) -> TestState:
+def decrement(before:TestState, context:None) -> TestState:
         return TestState(before.value - 1)
 
 class TestOpt(unittest.TestCase):
@@ -19,11 +19,11 @@ class TestOpt(unittest.TestCase):
 
         # 1 -> 3
         # 1 *2 -> 2 *2 -> 4 -1 -> 3
-        self.assertEqual(opt.shortest_path(TestState(1), [double, decrement], lambda s:s.value == 3), 3)
+        self.assertEqual(opt.shortest_path(TestState(1), [double, decrement], lambda s:s.value == 3, None), 3)
 
         # 5 -> 12
         # 5 -1 -> 4 -1 -> 3 *2 -> 6 *2 -> 12
-        self.assertEqual(opt.shortest_path(TestState(5), [double, decrement], lambda s:s.value == 12), 4)
+        self.assertEqual(opt.shortest_path(TestState(5), [double, decrement], lambda s:s.value == 12, None), 4)
 
 if __name__ == '__main__':
     unittest.main()

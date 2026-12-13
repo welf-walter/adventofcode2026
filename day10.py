@@ -3,7 +3,17 @@ from enum import Enum
 
 Map = list[list[bool]]
 
-Position = tuple[int,int]
+class Position(opt.State):
+    def __init__(self, x, y):
+        assert(isinstance(x,int))
+        assert(isinstance(y,int))
+        self.x = x
+        self.y = y
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+    def __str__(self):
+        return f"({self.x};{self.y})"
+
 Robots = list[Position]
 Shelters = list[Position]
 
@@ -63,24 +73,7 @@ def parse(input:str) -> tuple[Map,Robots,Shelters]:
     return (mymap, robots, shelters)
 
 def move_robot_to_shelter(robot:Position, shelters: Shelters, m:map) -> int:
-    been_there = {}
-    todo = [(robot,0)]
-    cost_per_position = dict()
-    while True:
-        (pos,cost) = todo.pop()
-        #print(f"{pos}")
-        for action in [up,down,left,right]:
-            newcost = cost + 1
-            next = action(pos,m)
-            #print(f"  {action.__name__}: {next} {newcost}")
-            if next in shelters:
-                return newcost
-            if next != None:
-                if not next in cost_per_position or cost_per_position[next] > newcost:
-                    cost_per_position[next] = newcost
-                    todo.append((next,newcost))
-        todo.sort(key=lambda tuple: -tuple[1])
-    raise Exception(f"No solution found for {robot}")
+    return opt.shortest_path(robot, [up,down,left,right],lambda pos:pos in shelters, m)
 
 def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
     product = 1
