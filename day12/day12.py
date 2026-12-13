@@ -1,4 +1,5 @@
 import re
+from enum import Enum
 
 regex = re.compile('Room "(.)":')
 
@@ -30,3 +31,15 @@ def parse(input:str) -> dict[str,Room]:
 
         rooms[roomname] = Room(rec,mund)       
     return rooms
+
+class Dir(Enum):
+    RIGHT = (+1, 0)
+    DOWN = (0, +1)
+    LEFT = (-1, 0)
+    UP = (0, -1)
+
+
+
+def calculate_paths_cost_through_mundane(mundane:list[list[bool]]) -> dict[tuple[Dir]]:
+    # ...
+    return {(Dir.LEFT,Dir.RIGHT):12}
