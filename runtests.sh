@@ -2,13 +2,13 @@
 
 pushd `dirname $0`
 
-days=$(echo day*)
+tests=$(echo day* opt)
 
-for day in $days
+for test in $tests
 do
-  echo "Day $day ----------------------------------------------------------------"
-  cd ${day}
-  python -m ${day}-test
+  echo "Test $test ----------------------------------------------------------------"
+  cd ${test}
+  python -m ${test}-test
   cd ..
 done
 
