@@ -2,14 +2,14 @@
 
 pushd `dirname $0`
 
-tests=$(echo day* opt)
+tests=$(echo *-test.py)
 
 for test in $tests
 do
   echo "Test $test ----------------------------------------------------------------"
-  cd ${test}
-  python -m ${test}-test
-  cd ..
+  #cd ${test}
+  python $test
+  #cd ..
 done
 
 popd
