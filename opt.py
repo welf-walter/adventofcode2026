@@ -4,12 +4,9 @@ from abc import ABC, abstractmethod
 class State(ABC):
     pass
 
-class Action(ABC):
-    @abstractmethod
-    def do(before:State) -> State:
-        """return None if action cannot be done"""
-        pass
-
+def example_action(before:State) -> State:
+    """return None if action cannot be done"""
+    pass
 
 def shortest_path(start_state:State, actions, is_terminal) -> int:
     """find number of shortest list of actions that result in a state which is_terminal"""
@@ -20,7 +17,7 @@ def shortest_path(start_state:State, actions, is_terminal) -> int:
         #print(f"{pos}")
         for action in actions:
             next_cost = current_cost + 1
-            next = action.do(current)
+            next = action(current)
             #print(f"  {action.__name__} { current }: {next} {next_cost}")
             if next != None:
                 if is_terminal(next):
