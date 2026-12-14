@@ -76,6 +76,13 @@ class TestRoom(unittest.TestCase):
         self.assertEqual(day12.calculate_paths_from_to((0,2),(4,2),rooms["T"].mundane),6)
         self.assertEqual(day12.calculate_paths_from_to((0,2),(2,0),rooms["T"].mundane),8)
 
+        paths_T = day12.calculate_paths_cost_through_mundane(rooms["T"].mundane)
+        self.assertEqual(paths_T, [
+            ("tl", 8), ("tr", 4), ("tb", 6),
+            ("lt", 8), ("lr", 6), ("lb", 4),
+            ("rt", 4), ("rl", 6), ("rb", 4),
+            ("bt", 6), ("bl", 4), ("br", 4)])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -43,6 +43,32 @@ class Dir(Enum):
 def calculate_paths_from_to(from_pos:Position, to_pos:Position, m:Map) -> int:
     return opt.shortest_path(from_pos, four_directions,lambda pos:pos == to_pos, m)
 
-def calculate_paths_cost_through_mundane(mundane:list[list[bool]]) -> dict[tuple[Dir]]:
-    # ...
-    return {(Dir.LEFT,Dir.RIGHT):12}
+four_sides = "tlrb"
+
+mundane_paths = [
+          "tl", "tr", "tb",
+    "lt",       "lr", "lb",
+    "rt", "rl",       "rb",
+    "bt", "bl", "br"
+]
+
+def side_to_position(side:str, m:Map) -> Position:
+    maxx = len(m) - 1
+    maxy = len(m[0]) - 1
+    match side:
+        case "t": return (maxx//2, 0      )
+        case "l": return (0,       maxy//2)
+        case "r": return (maxx,    maxy//2)
+        case "b": return (maxx//2, maxy   )
+
+def calculate_paths_cost_through_mundane(mundane:Map) -> list[tuple[str,int]]:
+    """returns the possible ways through the mundane of a room"""
+    paths = []
+    for path in mundane_paths:
+        assert(len(path) == 2)
+        from_pos = side_to_position(path[0], mundane)
+        to_pos   = side_to_position(path[1], mundane)
+        cost = calculate_paths_from_to(from_pos, to_pos, mundane)
+        if cost != None:
+            paths.append((path, cost))
+    return paths
