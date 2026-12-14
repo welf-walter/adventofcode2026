@@ -12,7 +12,7 @@ def shortest_path(start_state:State, actions, is_terminal, context) -> int:
     """find number of shortest list of actions that result in a state which is_terminal"""
     todo = [(start_state,0)]
     cost_per_state = dict()
-    while True:
+    while todo:
         (current,current_cost) = todo.pop()
         #print(f"{pos}")
         for action in actions:
@@ -27,4 +27,5 @@ def shortest_path(start_state:State, actions, is_terminal, context) -> int:
                     todo.append((next,next_cost))
         # sort so that the last entry has lowest cost
         todo.sort(key=lambda tuple: -tuple[1])
-    raise Exception(f"No solution found for {start_state}")
+    return None
+    #raise Exception(f"No solution found for {start_state}")
