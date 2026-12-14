@@ -1,10 +1,12 @@
 import re
 from enum import Enum
+from map2d import Map, Position, four_directions
+import opt
 
 regex = re.compile('Room "(.)":')
 
 class Room:
-    def __init__(self, recursive:list[list[str]], mundane:list[list[bool]]):
+    def __init__(self, recursive:list[list[str]], mundane:Map):
         self.recursive = recursive
         self.mundane = mundane
 
@@ -38,7 +40,8 @@ class Dir(Enum):
     LEFT = (-1, 0)
     UP = (0, -1)
 
-
+def calculate_paths_from_to(from_pos:Position, to_pos:Position, m:Map) -> int:
+    return opt.shortest_path(from_pos, four_directions,lambda pos:pos == to_pos, m)
 
 def calculate_paths_cost_through_mundane(mundane:list[list[bool]]) -> dict[tuple[Dir]]:
     # ...

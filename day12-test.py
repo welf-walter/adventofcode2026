@@ -1,4 +1,5 @@
 import unittest
+import day12
 from day12 import Room, parse
 
 example = """Room "T":
@@ -68,6 +69,12 @@ class TestRoom(unittest.TestCase):
         self.assertEqual(list(rooms), list("Tt92"))
         self.assertEqual(rooms["2"].recursive[1], list("222t2"))
         self.assertEqual(rooms["2"].mundane[1], [False, True, True, False, False]) # "#..##"
+
+    def test_mundane(self):
+        rooms = parse(example)
+        self.assertTrue(isinstance(rooms["T"].mundane, list))
+        self.assertEqual(day12.calculate_paths_from_to((0,2),(4,2),rooms["T"].mundane),6)
+        self.assertEqual(day12.calculate_paths_from_to((0,2),(2,0),rooms["T"].mundane),8)
 
 
 if __name__ == '__main__':
