@@ -1,51 +1,12 @@
 import opt
 from enum import Enum
 from functools import reduce
-
-Map = list[list[bool]]
-
-Position = tuple[int,int]
+from map2d import Map, Position, four_directions
 
 Robots = list[Position]
 Shelters = list[Position]
 
 Region = tuple[Map, Robots, Shelters]
-
-def up(p:Position, m:Map) -> Position:
-    x = p[0]
-    y = p[1]
-    if y == 0:
-        return None
-    if m[y-1][x]:
-        return (x,y-1)
-    return None
-
-def down(p:Position, m:Map) -> Position:
-    x = p[0]
-    y = p[1]
-    if y + 1 >= len(m):
-        return None
-    if m[y+1][x]:
-        return (x,y+1)
-    return None
-
-def left(p:Position, m:Map) -> Position:
-    x = p[0]
-    y = p[1]
-    if x == 0:
-        return None
-    if m[y][x-1]:
-        return (x-1,y)
-    return None
-
-def right(p:Position, m:Map) -> Position:
-    x = p[0]
-    y = p[1]
-    if x + 1 >= len(m[y]):
-        return None
-    if m[y][x+1]:
-        return (x+1,y)
-    return None
 
 def parse_region(input:str) -> tuple[Map,Robots,Shelters]:
     mymap = Map()
@@ -70,7 +31,7 @@ def parse(input:str) -> list[Region]:
     return map(parse_region, input.split("\n\n"))
 
 def move_robot_to_shelter(robot:Position, shelters: Shelters, m:map) -> int:
-    return opt.shortest_path(robot, [up,down,left,right],lambda pos:pos in shelters, m)
+    return opt.shortest_path(robot, four_directions,lambda pos:pos in shelters, m)
 
 def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
     sum = 0
