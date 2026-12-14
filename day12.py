@@ -10,6 +10,14 @@ class Room:
         self.recursive = recursive
         self.mundane = mundane
 
+    def calc_mundane_costs(self):
+        self.mundane_costs = calculate_paths_cost_through_mundane(self.mundane)
+
+    def rec_at(self, pos:Position):
+        return self.recursive[pos[1]][pos[0]]
+
+Rooms = dict[str,Room]
+
 def is_space(char):
     assert(char in ".#")
     return char == "."
@@ -18,7 +26,7 @@ def is_space_list(line):
     return list(map(is_space,line))
     
 
-def parse(input:str) -> dict[str,Room]:
+def parse(input:str) -> Rooms:
     rooms = dict()
     blocks = input.split("\n\n\n")
     for block in blocks:
@@ -72,3 +80,29 @@ def calculate_paths_cost_through_mundane(mundane:Map) -> list[tuple[str,int]]:
         if cost != None:
             paths.append((path, cost))
     return paths
+
+class context:
+    roomid = ""
+    rooms = {}
+
+def rec_right(p:Position, context) -> Position:
+    myroom:Room = context.rooms[context.roomid]
+    here = myroom.rec_at(p)
+    there = myroom.rec_at(Position(p[0]+1,p[1]))
+    ...
+
+
+
+def calculate_paths_cost_recursive(roomid, rooms:Rooms) -> int:
+    myroom = rooms[roomid]
+    maxy = len(myroom.recursive) - 1
+    maxx = len(myroom.recursive[0]) - 1
+    for l in range(maxy+1):
+        best_c = None
+        from_pos = (0,l)
+        c = opt.shortest_path(from_pos, four_directions,lambda pos:pos[0] == maxx, rooms[roomid].mundane)
+        print(f"{from_pos}:{c}")
+        if not c is None:
+            if best_c is None or best_c > c:
+                best_c = c
+    return best_c

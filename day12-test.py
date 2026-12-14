@@ -92,6 +92,14 @@ class TestRoom(unittest.TestCase):
         paths_2 = day12.calculate_paths_cost_through_mundane(rooms["2"].mundane)
         self.assertEqual(paths_2, [("tl", 4), ("lt", 4), ("rb", 4), ("br", 4)])
 
+    def test_recursive(self):
+        rooms = parse(example)
+        for room in rooms:
+            rooms[room].calc_mundane_costs()
+        c = day12.calculate_paths_cost_recursive("T", rooms)
+        self.assertEqual(c, 40)
+
+
 
 if __name__ == '__main__':
     unittest.main()
