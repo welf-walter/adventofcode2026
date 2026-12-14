@@ -4,16 +4,7 @@ from functools import reduce
 
 Map = list[list[bool]]
 
-class Position(opt.State):
-    def __init__(self, x, y):
-        assert(isinstance(x,int))
-        assert(isinstance(y,int))
-        self.x = x
-        self.y = y
-    def __eq__(self, other):
-        return self.x == other.x and self.y == other.y
-    def __str__(self):
-        return f"({self.x};{self.y})"
+Position = tuple[int,int]
 
 Robots = list[Position]
 Shelters = list[Position]
@@ -85,9 +76,9 @@ def move_robots_to_shelter(robots:Robots, shelters: Shelters, m:map) -> int:
     sum = 0
     for robot in robots:
         c = move_robot_to_shelter(robot, shelters, m)
-        print(c)
+        #print(c)
         sum += c
-    print("---")
+    #print("---")
     return sum
 
 def calc_region_costs(region) -> int:
