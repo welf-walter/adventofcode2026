@@ -9,10 +9,20 @@ class Room:
     def __init__(self, recursive:list[list[str]], mundane:Map):
         self.recursive = recursive
         self.mundane = mundane
+        self.h = len(recursive)
+        assert self.h == len(mundane)
+        self.w = len(recursive[0])
+        assert self.w == len(recursive[0])
+        assert self.w == self.h
 
     def calc_mundane_costs(self):
         """mundane_costs is map from mundane_path to that costs"""
         self.mundane_costs = calculate_paths_cost_through_mundane(self.mundane)
+
+    def position_is_valid(self, pos:Position)->bool:
+        x = pos[0]
+        y = pos[1]
+        return x >= 0 and y >= 0 and x < self.w and y < self.h
 
     def rec_at(self, pos:Position)->str:
         return self.recursive[pos[1]][pos[0]]
@@ -25,7 +35,7 @@ def is_space(char):
 
 def is_space_list(line):
     return list(map(is_space,line))
-    
+
 
 def parse(input:str) -> Rooms:
     rooms = dict()
@@ -40,7 +50,7 @@ def parse(input:str) -> Rooms:
         rec = list(map(list, rec_lines.split("\n")))
         mund = list(map(is_space_list, mund_lines.split("\n")))
 
-        rooms[roomname] = Room(rec,mund)       
+        rooms[roomname] = Room(rec,mund)
     return rooms
 
 class Dir(Enum):
@@ -120,6 +130,9 @@ class Context:
 def move_recursive(path:str, p:Position, context) -> Position:
     myroom:Room = context.rooms[context.roomid]
     (dx,dy) = path_to_delta(path[0]+" ")
+    #print(f"{path}:{p[0]}+{dx} {p[1]}+{dy}")
+    if not myroom.position_is_valid(((p[0]+dx)//2,(p[1]+dy)//2)):
+        return None ## out of map
     room_id_to_cross = myroom.rec_at(((p[0]+dx)//2,(p[1]+dy)//2))
     room_to_cross:Room = context.rooms[room_id_to_cross]
     if path in room_to_cross.mundane_costs:
@@ -127,13 +140,18 @@ def move_recursive(path:str, p:Position, context) -> Position:
         return (p[0]+dx,p[1]+dy)
     return None
 
+# curry
+def move_recursive_function(path:str):
+    return lambda p,context:move_recursive(path,p,context)
+
+
 def calculate_paths_cost_recursive(roomid, rooms:Rooms) -> int:
     myroom = rooms[roomid]
     maxx = len(myroom.recursive[0]) * 2
     context = Context(roomid, rooms)
-    move_actions = []
+    move_actions = list(map(move_recursive_function,mundane_paths))
+    best_c = None
     for l in range(len(myroom.recursive)+1):
-        best_c = None
         from_pos = (0,l*2)
         c = opt.shortest_path(from_pos, move_actions, lambda pos:pos[0] == maxx, context)
         print(f"{from_pos}:{c}")
