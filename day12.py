@@ -11,9 +11,10 @@ class Room:
         self.mundane = mundane
 
     def calc_mundane_costs(self):
+        """mundane_costs is map from mundane_path to that costs"""
         self.mundane_costs = calculate_paths_cost_through_mundane(self.mundane)
 
-    def rec_at(self, pos:Position):
+    def rec_at(self, pos:Position)->str:
         return self.recursive[pos[1]][pos[0]]
 
 Rooms = dict[str,Room]
@@ -60,6 +61,22 @@ mundane_paths = [
     "bt", "bl", "br"
 ]
 
+def path_to_delta(path_str) -> Position:
+    dx = 0
+    dy = 0
+    match path_str[0]:
+        case "l": dx += +1
+        case "r": dx += -1
+        case "t": dy += +1
+        case "b": dy += -1
+    match path_str[1]:
+        case "l": dx += -1
+        case "r": dx += +1
+        case "t": dy += -1
+        case "b": dy += +1
+    return (dx,dy)
+
+
 def side_to_position(side:str, m:Map) -> Position:
     maxx = len(m) - 1
     maxy = len(m[0]) - 1
@@ -69,38 +86,56 @@ def side_to_position(side:str, m:Map) -> Position:
         case "r": return (maxx,    maxy//2)
         case "b": return (maxx//2, maxy   )
 
-def calculate_paths_cost_through_mundane(mundane:Map) -> list[tuple[str,int]]:
+def calculate_paths_cost_through_mundane(mundane:Map) -> dict[str,int]:
     """returns the possible ways through the mundane of a room"""
-    paths = []
+    paths = {}
     for path in mundane_paths:
         assert(len(path) == 2)
         from_pos = side_to_position(path[0], mundane)
         to_pos   = side_to_position(path[1], mundane)
         cost = calculate_paths_from_to(from_pos, to_pos, mundane)
         if cost != None:
-            paths.append((path, cost))
+            paths[path] = cost
     return paths
 
-class context:
-    roomid = ""
-    rooms = {}
+class Context:
+    def __init__(self, roomid:str, rooms:Rooms):
+        self.roomid = roomid
+        self.rooms  = rooms
 
-def rec_right(p:Position, context) -> Position:
+# Position is now mainly between the recursive rooms
+# 0123456789A
+#0
+#1 9 2 t t 9
+#2
+#3 2 9 2 9 t
+#4
+#5 T T t 2 T
+#6
+#7 t t t 2 9
+#8
+#9 9 9 t 9 t
+#A
+
+def move_recursive(path:str, p:Position, context) -> Position:
     myroom:Room = context.rooms[context.roomid]
-    here = myroom.rec_at(p)
-    there = myroom.rec_at(Position(p[0]+1,p[1]))
-    ...
-
-
+    (dx,dy) = path_to_delta(path[0]+" ")
+    room_id_to_cross = myroom.rec_at(((p[0]+dx)//2,(p[1]+dy)//2))
+    room_to_cross:Room = context.rooms[room_id_to_cross]
+    if path in room_to_cross.mundane_costs:
+        (dx,dy) = path_to_delta(path)
+        return (p[0]+dx,p[1]+dy)
+    return None
 
 def calculate_paths_cost_recursive(roomid, rooms:Rooms) -> int:
     myroom = rooms[roomid]
-    maxy = len(myroom.recursive) - 1
-    maxx = len(myroom.recursive[0]) - 1
-    for l in range(maxy+1):
+    maxx = len(myroom.recursive[0]) * 2
+    context = Context(roomid, rooms)
+    move_actions = []
+    for l in range(len(myroom.recursive)+1):
         best_c = None
-        from_pos = (0,l)
-        c = opt.shortest_path(from_pos, four_directions,lambda pos:pos[0] == maxx, rooms[roomid].mundane)
+        from_pos = (0,l*2)
+        c = opt.shortest_path(from_pos, move_actions, lambda pos:pos[0] == maxx, context)
         print(f"{from_pos}:{c}")
         if not c is None:
             if best_c is None or best_c > c:
