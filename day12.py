@@ -136,8 +136,9 @@ def move_recursive(path:str, p:Position, context) -> Position:
     room_id_to_cross = myroom.rec_at(((p[0]+dx)//2,(p[1]+dy)//2))
     room_to_cross:Room = context.rooms[room_id_to_cross]
     if path in room_to_cross.mundane_costs:
+        costs = room_to_cross.mundane_costs[path] # maybe we need to + 1
         (dx,dy) = path_to_delta(path)
-        return (p[0]+dx,p[1]+dy)
+        return ((p[0]+dx,p[1]+dy), costs)
     return None
 
 # curry
@@ -153,7 +154,7 @@ def calculate_paths_cost_recursive(roomid, rooms:Rooms) -> int:
     best_c = None
     for l in range(len(myroom.recursive)+1):
         from_pos = (0,l*2)
-        c = opt.shortest_path(from_pos, move_actions, lambda pos:pos[0] == maxx, context)
+        c = opt.cheapest_path(from_pos, move_actions, lambda pos:pos[0] == maxx, context)
         print(f"{from_pos}:{c}")
         if not c is None:
             if best_c is None or best_c > c:

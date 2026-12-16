@@ -102,7 +102,7 @@ class TestRoom(unittest.TestCase):
         for room in rooms:
             rooms[room].calc_mundane_costs()
         context = day12.Context("T", rooms)
-        self.assertEqual(day12.move_recursive("tr", (5,0), context),(6,1))
+        self.assertEqual(day12.move_recursive("tr", (5,0), context),((6,1),4))
         self.assertEqual(day12.move_recursive("tb", (5,0), context),None)
 
 

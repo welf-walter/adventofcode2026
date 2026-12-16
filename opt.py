@@ -45,17 +45,20 @@ def cheapest_path(start_state:State, cost_actions, is_terminal, context) -> int:
         (current,current_cost) = todo.pop()
         # have we already a better solution?
         if not final_cost is None and current_cost >= final_cost:
-            print(f"Stop at {current} because {current_cost}>{final_cost}")
+            #print(f"Stop at {current} because {current_cost}>{final_cost}")
             continue
-        print(f"{current}")
+        #print(f"{current}")
         for action in cost_actions:
-            (next, additional_cost) = action(current, context)
+            action_result = action(current, context)
+            if action_result is None:
+                continue
+            (next, additional_cost) = action_result
             next_cost = current_cost + additional_cost
-            print(f"  {action.__name__} { current }: {next} {next_cost}")
+            #print(f"  {action.__name__} { current }: {next} {next_cost}")
             if next != None:
                 if is_terminal(next):
                     if final_cost is None or final_cost > next_cost:
-                        print(f"New cheapest path: { final_cost } -> { next_cost }")
+                        #print(f"New cheapest path: { final_cost } -> { next_cost }")
                         final_cost = next_cost
                 if not next in cost_per_state or cost_per_state[next] > next_cost:
                     cost_per_state[next] = next_cost
