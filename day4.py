@@ -48,6 +48,28 @@ def find_minimal_instruction_int(instr:Instruction, pattern:BarcodePattern) -> I
 def find_minimal_instruction(pattern:BarcodePattern):
     return find_minimal_instruction_int("", pattern)
 
+def find_matching_instruction(length: int, result: BarcodePattern) -> Barcode:
+    """find an instruction list with the given length that can generate the result
+       return None if not possible
+    """
+    barcode = list("?" * length)
+    for i in range(len(result)):
+        ip = i % length
+        if result[i] != "?":
+            if barcode[ip] == "?":
+                barcode[ip] = result[i]
+            else: 
+                if barcode[ip] != result[i]:
+                    return None
+
+    # convert list to string
+    barcode = "".join(barcode)
+
+    # set arbitrary instructions to default ("r")
+    barcode.replace("?", "r")
+    return barcode
+
+
 if __name__ == '__main__':
     with open('input4.txt', 'r') as input_file:
         input = input_file.read()
